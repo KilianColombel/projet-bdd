@@ -25,13 +25,15 @@ Les droits de gestion restent soumis à toutes les contraintes métier. En parti
     \rowcolor{gray!25}
     {Concept} & {Administrateur} & {Organisateur} & {Public} \\
     \hline
-    \textbf{Athlète} & L, I, M, S & L, I, M, S & Via vue \\
+    \textbf{Athlète} & L, I, M, S & L, I, M, S & Via vue, médaillés uniquement \\
     \hline
-    \textbf{Équipe} & L, I, M, S & L, I, M, S & Via vue \\
+    \textbf{Équipe} & L, I, M, S & L, I, M, S & Identifiant via les résultats \\
     \hline
-    \textbf{Entraîneur} & L, I, M, S & L, I, M, S & Via vue \\
+    \textbf{Entraîneur} & L, I, M, S & L, I, M, S & Aucun \\
     \hline
     \textbf{Discipline} & L, I, M, S & L, I, M, S & Via vue \\
+    \hline
+    \textbf{Catégorie} & L, I, M, S & L, I, M, S & Via vue \\
     \hline
     \textbf{Épreuve} & L, I, M, S & L, I, M, S & Via vue \\
     \hline
@@ -44,7 +46,7 @@ Les droits de gestion restent soumis à toutes les contraintes métier. En parti
   {\footnotesize\textit{Légende : L = lecture, I = insertion, M = modification, S = suppression. Via vue = lecture limitée aux informations présentées par les vues décrites ci-dessous, sans accès direct aux données sous-jacentes.}}
 \end{table}
 
-Ces droits suivent le principe du moindre privilège : chaque profil n'accède qu'aux données utiles à son rôle. L'administrateur dispose de tous les droits, tandis que l'organisateur gère le cadre des Jeux (disciplines, épreuves, lieux), les participants (athlètes, équipes, entraîneurs), les inscriptions et les résultats. Les données sensibles des athlètes (poids, taille, date de naissance) sont masquées dans les vues publiques, et les résultats ne deviennent publics qu'une fois validés par l'organisateur ou l'administrateur.
+Ces droits suivent le principe du moindre privilège : chaque profil n'accède qu'aux données utiles à son rôle. L'administrateur dispose de tous les droits, tandis que l'organisateur gère le cadre des Jeux (disciplines, catégories, épreuves, lieux), les participants (athlètes, équipes, entraîneurs), les inscriptions et les résultats. La vue des médailles individuelles publie l'identifiant, le nom et le prénom des athlètes médaillés. Les résultats deviennent publics après validation par l'organisateur ou l'administrateur.
 
 \clearpage
 \subsubsection{Droits sur les associations}
@@ -75,15 +77,17 @@ Les droits sur les associations reprennent la même logique que pour les concept
   \hline
   \emph{Encadre}\newline (entraîneur -- équipe) & L, I, M, S & L, I, M, S & Aucun \\
   \hline
-  \emph{Spécialisé}\newline (entraîneur -- discipline) & L, I, M, S & L, I, M, S & Via vue \\
+  \emph{Spécialisé}\newline (entraîneur -- discipline) & L, I, M, S & L, I, M, S & Aucun \\
   \hline
-  \emph{Pratique}\newline (athlète -- discipline) & L, I, M, S & L, I, M, S & Via vue \\
+  \emph{Pratique}\newline (athlète -- discipline) & L, I, M, S & L, I, M, S & Aucun \\
   \hline
   \emph{Concourt}\newline (équipe -- discipline) & L, I, M, S & L, I, M, S & Via vue \\
   \hline
   \emph{Participe}\newline (équipe -- épreuve) & L, I, M du statut & L, I, M du statut & Aucun \\
   \hline
-  \emph{Comporte}\newline (épreuve -- discipline) & L, I, M, S & L, I, M, S & Via vue \\
+  \emph{Décline}\newline (discipline -- catégorie) & L, I, M, S & L, I, M, S & Via vue \\
+  \hline
+  \emph{Comporte}\newline (épreuve -- catégorie) & L, I, M, S & L, I, M, S & Via vue \\
   \hline
   \emph{Accueille}\newline (lieu -- épreuve) & L, I, M, S & L, I, M, S & Via vue \\
   \hline
@@ -92,7 +96,7 @@ Les droits sur les associations reprennent la même logique que pour les concept
 \end{longtable}
 }
 
-Pour un résultat, l'insertion crée toujours un état provisoire. La modification des données du résultat est autorisée uniquement à cet état. La validation et le retour au statut provisoire sont réservés à l'organisateur et à l'administrateur ; un résultat validé ne peut pas être supprimé directement. Son retour au statut provisoire le retire d'abord de la publication et du tableau des médailles.
+Pour un résultat, l'insertion crée toujours un état provisoire. La modification des données du résultat est autorisée uniquement à cet état. La validation et le retour au statut provisoire sont réservés à l'organisateur et à l'administrateur ; un résultat validé ne peut pas être supprimé directement. Son retour au statut provisoire le retire de la publication et des deux vues de médailles.
 
 \clearpage
 \subsubsection{Vues}
@@ -118,19 +122,17 @@ Pour appliquer ces droits, certaines données sont exposées uniquement à trave
   \endhead
   \hline
   \endfoot
-  \texttt{\scriptsize V\_ATHLETE\_PUBLIC} & Identifiant, nom, prénom, sexe et nationalité de l'athlète, accompagnés des noms des disciplines pratiquées. Une ligne par discipline, et les athlètes sans discipline restent visibles. & Tous \\
+  \texttt{\scriptsize V\_CALENDRIER} & Identifiant de l'épreuve, discipline, catégorie, phase, sexe concerné, médailles en jeu selon la phase, date, horaires, nom et adresse du lieu, pour les épreuves non annulées. & Tous \\
   \hline
-  \texttt{\scriptsize V\_ENTRAINEUR\_PUBLIC} & Nom, prénom et nationalité de l'entraîneur, accompagnés des noms de ses disciplines de spécialisation. Une ligne par discipline, et les entraîneurs sans spécialité restent visibles. & Tous \\
+  \texttt{\scriptsize V\_RESULTATS\_VALIDES} & Identifiant de l'équipe, discipline, catégorie, épreuve (identifiant, phase et date), classement éventuel, issue sportive et médaille calculée éventuelle. Uniquement les résultats validés. & Tous \\
   \hline
-  \texttt{\scriptsize V\_CALENDRIER} & Identifiant de l'épreuve, discipline, phase, sexe concerné, attribution de médaille, date, horaires, nom et adresse du lieu, pour les épreuves non annulées. & Tous \\
+  \texttt{\scriptsize V\_MEDAILLES\_PAYS} & Une ligne par code pays présent dans les équipes, avec le nombre de médailles d'or, d'argent et de bronze et le total. Chaque médaille d'un résultat validé compte une fois pour le pays de l'équipe. Les pays représentés sans médaille ont un total nul. & Tous \\
   \hline
-  \texttt{\scriptsize V\_RESULTATS\_VALIDES} & Identifiant de l'équipe, discipline, épreuve (identifiant, phase et date), classement éventuel, issue sportive et médaille éventuelle. Uniquement les résultats validés. & Tous \\
+  \texttt{\scriptsize V\_MEDAILLES\_ATHLETE} & Une ligne par athlète médaillé et par couple discipline--catégorie, avec son identifiant, son nom, son prénom, le nombre de médailles de chaque métal et le total. Une médaille collective issue d'un résultat validé est comptée pour chaque membre de l'équipe. & Tous \\
   \hline
-  \texttt{\scriptsize V\_TABLEAU\_MEDAILLES} & Une ligne par équipe avec son identifiant, sa discipline et le nombre de médailles d'or, d'argent et de bronze, ainsi que leur total. Seuls les résultats validés comptent. Les équipes sans médaille figurent avec un total nul. & Tous \\
+  \texttt{\scriptsize V\_SUIVI\_PREPARATION} & Épreuves non annulées à venir sans inscription active, avec leur identifiant, leur discipline, leur catégorie, leur date, leurs horaires et leur lieu. Les inscriptions annulées ne sont pas comptabilisées. & Organisateur, administrateur \\
   \hline
-  \texttt{\scriptsize V\_SUIVI\_PREPARATION} & Épreuves non annulées à venir sans inscription active, avec leur identifiant, leur discipline, leur date, leurs horaires et leur lieu. Les inscriptions annulées ne sont pas comptabilisées. & Organisateur, administrateur \\
-  \hline
-  \texttt{\scriptsize V\_EQUIPES} & Identifiant de l'équipe, nationalité, discipline, nom, prénom et sexe de chaque athlète, entraîneur de la délégation. Une ligne par athlète et par équipe, et les équipes sans athlète restent visibles. & Tous \\
+  \texttt{\scriptsize V\_RESULTATS\_A\_TRAITER} & Pour chaque inscription active à une épreuve terminée et non annulée, identifiants de l'épreuve et de l'équipe, discipline, catégorie et action à traiter. Le résultat est à saisir s'il est absent et à valider s'il est provisoire. & Organisateur, administrateur \\
   \hline
 \end{longtable}
 }

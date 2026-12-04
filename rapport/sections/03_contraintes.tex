@@ -12,7 +12,7 @@ Ces règles complètent le schéma et s'appliquent à chaque création, modifica
 
   \item \label{ctr:sexe-participants}  Dans une épreuve hommes ou femmes, les membres de chaque équipe ayant une inscription active ont le sexe correspondant. Dans une épreuve mixte collective, chaque équipe participante compte au moins un homme et une femme.
 
-  \item \label{ctr:poids-participants}  Si la discipline impose une borne de poids, chaque athlète d'une équipe ayant une inscription active possède un poids renseigné et respecte les bornes de cette discipline.
+  \item \label{ctr:poids-participants}  Si la catégorie de l'épreuve impose une borne de poids, chaque athlète d'une équipe ayant une inscription active possède un poids renseigné et respecte les bornes de cette catégorie.
 
   \item \label{ctr:personnes}  Un athlète ne peut appartenir à deux équipes ayant une inscription active à la même épreuve. 
   
@@ -28,7 +28,9 @@ Ces règles complètent le schéma et s'appliquent à chaque création, modifica
 
   \item \label{ctr:correction-resultat}  Tant qu'un résultat est validé, son couple équipe-épreuve, son classement, son issue et sa médaille sont immuables, et sa suppression est interdite. Toute correction ou suppression exige un retour préalable au statut provisoire.
 
-  \item \label{ctr:rang-maximal}  Le rang renseigné est compris entre un et le nombre d'inscriptions actives à l'épreuve. Une médaille exige que l'épreuve puisse en attribuer une. Elle est saisie à la main selon les règles de compétition, sans déduction automatique du rang.
+  \item \label{ctr:rang-maximal}  Le rang renseigné est compris entre un et le nombre d'inscriptions actives à l'épreuve.
+
+  \item \label{ctr:medaille} Pour une issue "terminé" ou "éliminé", on attribue l'or, l'argent et le bronze aux rangs 1, 2 et 3, si ils existent.
 
 \end{contraintes}
 
@@ -41,7 +43,7 @@ Ces règles complètent le schéma et s'appliquent à chaque création, modifica
   \item Issue du résultat \(\in\{\mbox{terminé},\mbox{éliminé},\mbox{disqualifié},\mbox{abandon}\}\).
   \item Statut du résultat \(\in\{\mbox{provisoire},\mbox{validé}\}\) ; initialement provisoire.
   \item Rang \(\in \mathbb{N}^{*}\), facultatif, y compris après validation.
-  \item Médaille \(\in\{\mbox{or},\mbox{argent},\mbox{bronze}\}\), facultative.\newline
+  \item Médaille calculée \(\in\{\mbox{or},\mbox{argent},\mbox{bronze}\}\) ou absente.\newline
   Médaille renseignée \(\Longrightarrow\) issue \(\in\{\mbox{terminé},\mbox{éliminé}\}\).
   \item Horaires d'épreuve : même date et \(\mathrm{debut}<\mathrm{fin}\).\newline
   Créneau \(=[\mathrm{debut},\mathrm{fin}[\), date comprise dans la comparaison.

@@ -6,11 +6,13 @@
 
 \textbf{LIEU} (\pk{id\_lieu}, nom, ville, capacite\_accueil, type\_installation, adresse)
 
-\textbf{DISCIPLINE} (\pk{id\_discipline}, nom, sport, format, effectif\_min, effectif\_max, poids\_min, poids\_max, description)
+\textbf{DISCIPLINE} (\pk{id\_discipline}, nom, sport, format, effectif\_min, effectif\_max, description)
 
-\textbf{EPREUVE} (\pk{id\_epreuve}, date, heure\_debut, heure\_fin, phase, sexe\_concerne, attribue\_medaille, annulee, \fk{id\_lieu}, \fk{id\_discipline})
+\textbf{CATEGORIE} (\pk{id\_categorie}, \fk{id\_discipline}, libelle, poids\_min, poids\_max)
 
-\textbf{EQUIPE} (\pk{id\_equipe}, \fk{id\_discipline})
+\textbf{EPREUVE} (\pk{id\_epreuve}, date, heure\_debut, heure\_fin, phase, sexe\_concerne, annulee, \fk{id\_lieu}, \fk{id\_categorie})
+
+\textbf{EQUIPE} (\pk{id\_equipe}, \fk{id\_discipline}, code\_pays)
 
 \textbf{ATHLETE} (\pk{id\_athlete}, nom, prenom, taille, date\_naissance, sexe, poids, nationalite)
 
@@ -31,10 +33,15 @@
 \subsubsection*{Clés étrangères}
 
 \begin{itemize}
+  \item \textbf{CATEGORIE}
+  \begin{itemize}
+    \item \fk{id\_discipline} référence la discipline à laquelle appartient la catégorie.
+  \end{itemize}
+
   \item \textbf{EPREUVE}
   \begin{itemize}
     \item \fk{id\_lieu} fait référence à \texttt{id\_lieu} de LIEU : c'est le lieu qui accueille l'épreuve.
-    \item \fk{id\_discipline} fait référence à \texttt{id\_discipline} de DISCIPLINE : c'est la discipline à laquelle appartient l'épreuve.
+    \item \fk{id\_categorie} référence la catégorie de l'épreuve et permet d'en retrouver la discipline.
   \end{itemize}
 
   \item \textbf{EQUIPE}

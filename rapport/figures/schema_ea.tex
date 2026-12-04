@@ -1,4 +1,4 @@
-% Six entités et neuf associations ; au plus un coude par liaison entité-association.
+% Sept entités et dix associations ; au plus un coude par liaison entité-association.
 \begin{tikzpicture}[
   x=0.8cm,y=0.8cm,
   eaent/.style={rectangle split,rectangle split parts=2,
@@ -19,15 +19,17 @@
 \node[eaent] (ath) at (0,5.5) {\textbf{ATHLÈTE}\nodepart{second}
 \underline{Identifiant athlète}\\Nom\\Prénom\\Taille\\Date de naissance\\Sexe\\Poids\\Nationalité};
 \node[eaent] (dis) at (10,11) {\textbf{DISCIPLINE}\nodepart{second}
-\underline{Identifiant discipline}\\Nom\\Sport\\Format\\Effectif min\\Effectif max\\Poids min\\Poids max\\Description};
+\underline{Identifiant discipline}\\Nom\\Sport\\Format\\Effectif min\\Effectif max\\Description};
+\node[eaent] (cat) at (25.5,15) {\textbf{CATÉGORIE}\nodepart{second}
+\underline{Identifiant catégorie}\\Libellé\\Poids min\\Poids max};
 \node[eaent] (equ) at (10,0) {\textbf{ÉQUIPE}\nodepart{second}
-\underline{Identifiant équipe}\\Effectif actuel (calculé)};
+\underline{Identifiant équipe}\\Code pays\\Effectif actuel (calculé)};
 \node[eaent] (ent) at (20,5.5) {\textbf{ENTRAÎNEUR}\nodepart{second}
 \underline{N\textsuperscript{o} carte pro.}\\Nom\\Prénom\\Date de naissance\\Nationalité};
 \node[eaent] (epr) at (32,0) {\textbf{ÉPREUVE}\nodepart{second}
-\underline{Identifiant épreuve}\\Date\\Heure de début\\Heure de fin\\Phase\\Sexe concerné\\Attribue une médaille\\Annulée};
+\underline{Identifiant épreuve}\\Date\\Heure de début\\Heure de fin\\Phase\\Sexe concerné\\Annulée};
 \node[eaent] (lie) at (32,11) {\textbf{LIEU}\nodepart{second}
-\underline{Identifiant lieu}\\Nom\\Ville\\Capacité d'accueil\\Type d'installation\\Adresse};
+\underline{Identifiant lieu}\\Nom\\Ville\\Capacité d'accueil\\Adresse};
 
 % Associations.
 \node[eaassoc] (pra) at (3.5,11) {\emph{Pratique}};
@@ -35,7 +37,8 @@
 \node[eaassoc] (eng) at (10,5.5) {\emph{Concourt}};
 \node[eaassoc] (spe) at (17,11) {\emph{Spécialisé}};
 \node[eaassoc] (enc) at (17,0) {\emph{Encadre}};
-\node[eaassoc] (cont) at (25.5,15) {\emph{Comporte}};
+\node[eaassoc] (decl) at (18.2,15) {\emph{Décline}};
+\node[eaassoc] (cont) at (25.5,8) {\emph{Comporte}};
 \node[eaassoc] (acc) at (32,5.5) {\emph{Accueille}};
 \node[eaassoc] (par) at (22,-3.5) {\emph{Participe}};
 \node[eaassoc] (res) at (22,-7.1) {\emph{Résultat}};
@@ -46,7 +49,7 @@
 \node[eaattr] (res-classement) at (14,-9) {Classement};
 \node[eaattr] (res-issue) at (19,-10.2) {Issue};
 \node[eaattr] (res-validation) at (25,-10.2) {Statut};
-\node[eaattr] (res-medaille) at (30,-9) {Médaille};
+\node[eaattr] (res-medaille) at (30,-9) {Médaille calculée};
 
 % Pratique et composition.
 \draw[ealink] (ath.north) -- node[eacard,left,pos=.3] {0..N} (0,11) -- (pra.west);
@@ -62,8 +65,10 @@
 \draw[ealink] (ent.south) -- node[eacard,right,pos=.3] {0..N} (20,0) -- (enc.east);
 \draw[ealink] (enc.west) -- node[eacard,above,pos=.7] {0..N} (equ.east);
 
-% Discipline et lieu de l'épreuve.
-\draw[ealink] (dis.north) |- node[eacard,above,pos=.8] {0..N} (cont.west);
+% Catégorie et lieu de l'épreuve.
+\draw[ealink] (dis.north) |- node[eacard,left,pos=.3] {0..N} (decl.west);
+\draw[ealink] (decl.east) -- node[eacard,above,pos=.7] {1..1} (cat.west);
+\draw[ealink] (cat.south) -- node[eacard,right,pos=.3] {0..N} (cont.north);
 \draw[ealink] (cont.south) |- node[eacard,above,pos=.85] {1..1} ([yshift=7mm]epr.west);
 \draw[ealink] (lie.south) -- node[eacard,right,pos=.3] {0..N} (acc.north);
 \draw[ealink] (acc.south) -- node[eacard,right,pos=.7] {1..1} (epr.north);

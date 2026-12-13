@@ -13,7 +13,7 @@ Cette base de données vise à être utilisée par plusieurs entités pour plusi
 \begin{concepts}
     \item \textbf{Athlète :} Chaque athlète possède un identifiant unique. On enregistre son nom, son prénom, sa taille, sa date de naissance, son sexe, son poids et sa nationalité. Ses disciplines pratiquées sont renseignées indépendamment de ses équipes et de ses inscriptions aux épreuves, individuelles ou collectives. L'athlète pourra être renseigné avant ses disciplines, mais devra pratiquer toutes celles des équipes dont il est membre.
     
-    \item \textbf{Discipline :} Une discipline désigne une spécialité, comme le 400~m nage libre, dans laquelle plusieurs épreuves peuvent être organisées. Elle possède un identifiant unique, un nom, un sport (ex: "natation"), un format de participation (individuel ou équipe), des effectifs min et max (1 $\ge$ min $\ge$ max), et une description. Les épreuves d'une discipline peuvent se dérouler dans un ou plusieurs lieux.
+    \item \textbf{Discipline :} Une discipline désigne une spécialité, comme le 400~m nage libre, dans laquelle plusieurs épreuves peuvent être organisées. Elle possède un identifiant unique, un nom, un sport (ex: "natation"), un format de participation (individuel ou équipe), des effectifs min et max (1 $\le$ min $\le $ max), et une description. Les épreuves d'une discipline peuvent se dérouler dans un ou plusieurs lieux.
 
     \item \textbf{Catégorie :} Une catégorie appartient à une seule discipline et porte un libellé unique dans cette discipline. Elle peut définir des bornes de poids. Chaque épreuve est rattachée à une catégorie.
     

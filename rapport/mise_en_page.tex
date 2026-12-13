@@ -13,6 +13,8 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{amsfonts}
+\usepackage{textcomp}
+\usepackage{listings}
 
 % Schéma entité-association.
 \usepackage{tikz}
@@ -53,6 +55,39 @@
 \titlespacing*{\section}{0pt}{1.6em}{0.7em}
 \titlespacing*{\subsection}{0pt}{1.4em}{0.7em}
 \titlespacing*{\subsubsection}{0pt}{1.4em}{0.7em}
+
+% Blocs de code Oracle. Les options de listings permettent de citer un extrait.
+\lstdefinestyle{codeoracle}{
+  language=SQL,
+  morekeywords={VARCHAR2,NUMBER,PLS_INTEGER,DECLARE,ELSIF,RAISE},
+  basicstyle=\small\ttfamily,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+  breaklines=true,
+  tabsize=2,
+  frame=single,
+  framesep=6pt,
+  rulecolor=\color{black!30},
+  xleftmargin=7pt,
+  xrightmargin=7pt,
+  literate=
+    {à}{{\`a}}1 {â}{{\^a}}1 {ä}{{\"a}}1 {ç}{{\c{c}}}1
+    {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+    {î}{{\^i}}1 {ï}{{\"i}}1 {ô}{{\^o}}1 {ö}{{\"o}}1
+    {ù}{{\`u}}1 {û}{{\^u}}1 {ü}{{\"u}}1 {ÿ}{{\"y}}1 {œ}{{\oe}}1
+    {À}{{\`A}}1 {Â}{{\^A}}1 {Ä}{{\"A}}1 {Ç}{{\c{C}}}1
+    {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {Ë}{{\"E}}1
+    {Î}{{\^I}}1 {Ï}{{\"I}}1 {Ô}{{\^O}}1 {Ö}{{\"O}}1
+    {Ù}{{\`U}}1 {Û}{{\^U}}1 {Ü}{{\"U}}1 {Ÿ}{{\"Y}}1 {Œ}{{\OE}}1
+}
+\newcommand{\BlocCode}[4][]{%
+  \subsubsection{#2}%
+  {#3\par}%
+  \nopagebreak
+  \lstinputlisting[style=codeoracle,#1]{#4}%
+}
 
 % Listes
 \setlist{

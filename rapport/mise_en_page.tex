@@ -82,11 +82,23 @@
     {Î}{{\^I}}1 {Ï}{{\"I}}1 {Ô}{{\^O}}1 {Ö}{{\"O}}1
     {Ù}{{\`U}}1 {Û}{{\^U}}1 {Ü}{{\"U}}1 {Ÿ}{{\"Y}}1 {Œ}{{\OE}}1
 }
+% Garder ensemble les blocs qui tiennent sur une page ; autoriser la
+% pagination pour les extraits plus longs que la hauteur d'une page.
+\newbox\boiteBlocCode
 \newcommand{\BlocCode}[4][]{%
-  \subsubsection{#2}%
-  {#3\par}%
-  \nopagebreak
-  \lstinputlisting[style=codeoracle,#1]{#4}%
+  \par
+  \setbox\boiteBlocCode=\vbox{%
+    \hsize=\linewidth
+    \subsubsection{#2}%
+    {#3\par}%
+    \nopagebreak
+    \lstinputlisting[style=codeoracle,#1]{#4}%
+  }%
+  \ifdim\dimexpr\ht\boiteBlocCode+\dp\boiteBlocCode\relax>\textheight
+    \unvbox\boiteBlocCode
+  \else
+    \box\boiteBlocCode
+  \fi
 }
 
 % Listes

@@ -4,7 +4,7 @@ SELECT
     a.prenom AS prenom_athlete,
     d.nom AS discipline,
     l.nom AS lieu,
-    ep.date_epreuve
+    TRUNC(ep.heure_debut) AS date_epreuve
 FROM resultat r
 JOIN compose c 
     ON r.id_equipe = c.id_equipe
@@ -21,7 +21,7 @@ JOIN discipline d
 WHERE r.medaille IS NOT NULL
   AND r.statut = 'validé'
 ORDER BY 
-    ep.date_epreuve,
+    TRUNC(ep.heure_debut),
     d.nom,
     CASE r.medaille
         WHEN 'or'     THEN 1

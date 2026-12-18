@@ -2,7 +2,7 @@ SELECT  l.id_lieu,
         l.nom,
         l.ville,
         e.id_epreuve,
-        e.date_epreuve,
+        TRUNC(e.heure_debut) AS date_epreuve,
         e.phase
 
 FROM LIEU l

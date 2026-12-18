@@ -4,6 +4,7 @@ CREATE TABLE categorie (
     libelle       VARCHAR(100) NOT NULL,
     poids_min     NUMBER,
     poids_max     NUMBER,
+    
     CONSTRAINT pk_categorie PRIMARY KEY (id_categorie),
     CONSTRAINT fk_categorie_discipline
         FOREIGN KEY (id_discipline) REFERENCES discipline (id_discipline),

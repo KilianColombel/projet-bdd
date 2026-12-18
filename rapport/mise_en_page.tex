@@ -69,7 +69,7 @@
   tabsize=2,
   frame=single,
   framesep=6pt,
-  rulecolor=\color{black!30},
+  rulecolor=\color{black},
   xleftmargin=7pt,
   xrightmargin=7pt,
   literate=
@@ -89,9 +89,12 @@
   \par
   \setbox\boiteBlocCode=\vbox{%
     \hsize=\linewidth
-    \subsubsection{#2}%
-    {#3\par}%
-    \nopagebreak
+    \if\relax\detokenize{#2}\relax
+    \else
+      \subsubsection{#2}%
+      {#3\par}%
+      \nopagebreak
+    \fi
     \lstinputlisting[style=codeoracle,#1]{#4}%
   }%
   \ifdim\dimexpr\ht\boiteBlocCode+\dp\boiteBlocCode\relax>\textheight
@@ -99,6 +102,10 @@
   \else
     \box\boiteBlocCode
   \fi
+}
+% Encadré de code dans la continuité d'une même sous-section.
+\newcommand{\BlocCodeSuite}[2][]{%
+  \BlocCode[#1]{}{}{#2}%
 }
 
 % Listes

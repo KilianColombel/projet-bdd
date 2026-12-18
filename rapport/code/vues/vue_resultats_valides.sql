@@ -5,7 +5,7 @@ SELECT  r.id_equipe,
 	    c.libelle AS categorie, 
 	    r.id_epreuve, 
 	    e.phase, 
-	    e.date_epreuve,
+	    TRUNC(e.heure_debut) AS date_epreuve,
 	    r.classement, 
 	    r.issue AS issue_sportive, 
 	    r.medaille

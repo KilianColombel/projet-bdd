@@ -1,5 +1,5 @@
 CREATE TABLE encadre (
-    num_carte_pro       VARCHAR(5),
+    num_carte_pro       VARCHAR(10),
     id_equipe           INTEGER,
     CONSTRAINT pk_encadre
         PRIMARY KEY (num_carte_pro, id_equipe),

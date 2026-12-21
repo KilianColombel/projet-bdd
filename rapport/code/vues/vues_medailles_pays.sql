@@ -8,5 +8,5 @@ SELECT
 FROM equipe eq
 LEFT JOIN resultat r 
     ON eq.id_equipe = r.id_equipe 
-    AND r.statut = 'validé'
+    AND r.statut = 'valide'
 GROUP BY eq.code_pays;

@@ -10,7 +10,7 @@ WHERE EXISTS (
         ON c.id_equipe = r.id_equipe
     WHERE c.id_athlete = a.id_athlete
       AND r.medaille = 'or'
-      AND r.statut = 'validé'
+      AND r.statut = 'valide'
 )
 GROUP BY a.sexe
 ORDER BY a.sexe;

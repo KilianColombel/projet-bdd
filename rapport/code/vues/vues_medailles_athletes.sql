@@ -21,7 +21,7 @@ JOIN categorie cat
 JOIN discipline d 
     ON cat.id_discipline = d.id_discipline
 WHERE r.medaille IS NOT NULL
-  AND r.statut = 'validé'
+  AND r.statut = 'valide'
 GROUP BY 
     a.id_athlete,
     a.nom,

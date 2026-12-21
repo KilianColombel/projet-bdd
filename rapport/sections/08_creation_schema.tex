@@ -59,6 +59,12 @@
 
 \subsection{Triggers} 
 
+\BlocCode[firstline=1,lastline=45]{C1 : discipline}{\AuteurUn\par Toute inscription relie une équipe à une épreuve de sa discipline. Chaque membre pratique cette discipline et chaque entraîneur y est spécialisé.}{code/triggers/trigger_c1_discipline.sql}
+\BlocCodeSuite[firstline=47,lastline=73]{code/triggers/trigger_c1_discipline.sql}
+\BlocCodeSuite[firstline=75]{code/triggers/trigger_c1_discipline.sql}
+
+\BlocCode[firstline=1,lastline=32]{C2 : entraîneur et effectif}{\AuteurUn\par Toute équipe ayant une inscription active possède au moins un entraîneur et un effectif compris entre les limites de sa discipline.}{code/triggers/trigger_c2_effectif.sql}
+\BlocCodeSuite[firstline=34]{code/triggers/trigger_c2_effectif.sql}
 
 \BlocCode[firstline=1,lastline=39]{C3 : composition des équipes}{\AuteurTrois\par Dans une épreuve hommes ou femmes, chaque membre doit avoir le sexe correspondant. Dans une épreuve mixte collective, chaque équipe doit compter au moins un homme et une femme.}{code/triggers/trigger_c3_sexe.sql}
 \BlocCodeSuite[firstline=41]{code/triggers/trigger_c3_sexe.sql}
@@ -66,8 +72,12 @@
 \BlocCode[firstline=1,lastline=20]{C4 : catégories de poids}{\AuteurTrois\par Dès qu'une catégorie fixe une limite, chaque athlète inscrit doit avoir un poids renseigné, strictement supérieur au minimum et inférieur ou égal au maximum lorsque ces bornes existent.}{code/triggers/trigger_c4_poids.sql}
 \BlocCodeSuite[firstline=22]{code/triggers/trigger_c4_poids.sql}
 
+\BlocCode{C5 : équipes d'un même athlète}{\AuteurUn\par Un athlète ne peut appartenir à deux équipes ayant une inscription active à la même épreuve.}{code/triggers/trigger_c5_equipes.sql}
+
 \BlocCode[firstline=1,lastline=36]{C6 : chevauchement des épreuves}{\AuteurTrois\par Un athlète ou un entraîneur ne peut participer à deux épreuves distinctes qui se chevauchent. Une épreuve peut commencer à l'instant où l'autre se termine.}{code/triggers/trigger_c6_chevauchement.sql}
 \BlocCodeSuite[firstline=38]{code/triggers/trigger_c6_chevauchement.sql}
+
+\BlocCode{C7 : composition figée}{\AuteurUn\par Dès la première inscription d'une équipe, la liste de ses athlètes et les limites d'effectif de sa discipline sont figées, même si les inscriptions sont ensuite annulées.}{code/triggers/trigger_c7_composition.sql}
 
 \BlocCode{C8 : inscription}{\AuteurDeux\par Pendant les JO, toute inscription et les deux entités associées sont conservées. Sa date initiale ainsi que son couple équipe-épreuve sont immuables. Seul son statut peut changer. Dès le début de l'épreuve, aucune création, annulation ou réactivation n'est permise.}{code/triggers/trigger_c8_inscription.sql}
 

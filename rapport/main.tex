@@ -51,6 +51,35 @@
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 \section{Phase 2 : implémentation}
 
+\subsection*{Préambule}
+
+Pour tester notre code, nous avons choisi d'installer directement Oracle AI Database 26ai Free sur nos machines Windows (depuis \url{https://www.oracle.com/database/free/get-started/}). Nous avons ensuite pu créer un utilisateur "etudiant" dédié au projet, similaire à ce qui était proposé par la machine virtuelle. On peut commencer par vérifier les bases disponibles avec : 
+\begin{lstlisting}[style=codeoracle]
+  $ sqlplus system          # identifiants du système
+  SQL> CONNECT / AS SYSDBA; -- droits administrateur pour voir les bases de données
+  SQL> SHOW PDBS;           -- lister les bases de données
+  SQL> quit;
+\end{lstlisting}
+
+Dans notre cas, l'installation par défaut de Oracle configure FREEPDB1, une base "enfichable" de travail à laquelle on peut se connecter pour créer notre base de données :
+\begin{lstlisting}[style=codeoracle]
+  $ $env:LOCAL = "localhost/FREEPDB1" # notre variable d'environnement temporaire (PowerShell)
+  $ sqlplus                           # on se reconnecte
+  # cette fois ci, le contenaire devrait être FREEPDB1
+  SQL> SHOW CON_NAME;                 -- pour vérifier
+\end{lstlisting}
+
+Création du schéma pour les Jeux olympiques :
+\begin{lstlisting}[style=codeoracle]
+  SQL> CREATE USER etudiant IDENTIFIED BY etudiant DEFAULT TABLESPACE users 
+       QUOTA UNLIMITED ON users;
+  SQL> GRANT CREATE SESSION, ALTER SESSION, CREATE TABLE, CREATE VIEW, 
+       CREATE PROCEDURE, CREATE TRIGGER, CREATE SEQUENCE TO etudiant;
+  SQL> quit;
+\end{lstlisting}
+
+Par la suite, pour nous connecter, il suffisait de lancer la commande \texttt{sqlplus etudiant}!
+
 \input{sections/08_creation_schema}
 \clearpage
 

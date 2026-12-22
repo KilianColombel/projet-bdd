@@ -52,54 +52,45 @@
   \caption{Résumé des insertions}
 \end{table}
 
-% \textcolor{red}{pertinence des choix}
-
-% \textcolor{red}{Le sujet propose : "Si vous le souhaitez vous pouvez utiliser des séquences (create sequence, currval, nextval)"}
-
-% \subsubsection{Ordre et conditions du chargement}
-
-% Le chargement initial reconstitue un état historique : il précède l'installation des triggers temporels. En particulier, C8 refuserait aujourd'hui la création d'inscriptions aux épreuves de 2024 et C10 imposerait des résultats initialement provisoires. Les contraintes déclaratives des tables restent actives pendant le chargement. Cette initialisation doit être effectuée dans un schéma vide et réservé au projet, avant son ouverture aux utilisateurs.
-
-% \begin{enumerate}
-% \item Créer les treize tables dans l'ordre de la section~\ref{sec:creation}.
-% \item Depuis le répertoire \texttt{code/donnees}, exécuter \texttt{@insertion\_donnees.sql} avec SQL*Plus. Ce script insère les lieux, disciplines, catégories, épreuves, entraîneurs et équipes, puis valide la transaction.
-% \item Exécuter le script shell de chargement dans le même répertoire. Il appelle SQL*Loader successivement pour les athlètes, les disciplines pratiquées, les compositions, les spécialisations, les encadrements, les inscriptions et les résultats. 
-% \item Examiner chaque fichier \texttt{.log} et les éventuels rejets : aucun chargement partiel ne doit être retenu comme un jeu complet. Comparer les effectifs obtenus au tableau ci-dessus.
-% \item Installer les procédures et les triggers, puis les vues et les rôles. Vérifier la compilation des objets et la cohérence du jeu avant toute manipulation par les utilisateurs.
-% \end{enumerate}
-
-% Les fichiers de contrôle utilisent \texttt{APPEND} : une seconde exécution sur les mêmes données provoquerait des doublons de clés. Le script shell fourni enchaîne les appels sans interrompre automatiquement la boucle en cas d'échec ; les journaux de chaque table doivent donc être contrôlés.
-
 \BlocCode[style=donneesoracle]{Script d'insertion par SQL}{\AuteurUn}{code/donnees/insertion_donnees.sql}
 
-\BlocCode[style=donneesoracle,language=bash]{Script de chargement massif avec SQL*Loader}{\AuteurUn}{code/donnees/chargement.sh}
+\BlocCode[style=donneesoracle,language=bash]{Script de chargement massif avec SQL*Loader (Bash)}{\AuteurUn}{code/donnees/chargement.sh}
+
+\BlocCode[style=donneesoracle]{Script de chargement massif avec SQL*Loader (PowerShell)}{\AuteurTrois}{code/donnees/chargement.ps1}
 
 % SQL classique
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : lieu}{\AuteurIA}{code/donnees/insertion_lieu.sql}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Données SQL : lieu}{\AuteurIA}{code/donnees/insertion_lieu.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : discipline}{\AuteurIA}{code/donnees/insertion_discipline.sql}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Données SQL : discipline}{\AuteurIA}{code/donnees/insertion_discipline.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : categorie}{\AuteurIA}{code/donnees/insertion_categorie.sql}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Données SQL : categorie}{\AuteurIA}{code/donnees/insertion_categorie.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : epreuve}{\AuteurIA}{code/donnees/insertion_epreuve.sql}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Données SQL : epreuve}{\AuteurIA}{code/donnees/insertion_epreuve.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : entraineur}{\AuteurIA}{code/donnees/insertion_entraineur.sql}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Données SQL : entraineur}{\AuteurIA}{code/donnees/insertion_entraineur.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : equipe}{\AuteurIA}{code/donnees/insertion_equipe.sql}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Données SQL : equipe}{\AuteurIA}{code/donnees/insertion_equipe.sql}
 
 % SQL*Loader
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : athlete}{\AuteurIA}{code/donnees/chargement_athlete.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Chargement SQL*Loader : athlete}{\AuteurIA}{code/donnees/chargement_athlete.ctl}
+\lstinputlisting[style=donneesoracle,language={},basicstyle=\tiny\ttfamily,captionpos=b,title={\makebox[\linewidth][l]{\scriptsize\ttfamily\detokenize{source : code/donnees/logs/chargement_athlete.log}}}]{code/donnees/logs/chargement_athlete.log}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : pratique}{\AuteurIA}{code/donnees/chargement_pratique.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Chargement SQL*Loader : pratique}{\AuteurIA}{code/donnees/chargement_pratique.ctl}
+\lstinputlisting[style=donneesoracle,language={},basicstyle=\tiny\ttfamily,captionpos=b,title={\makebox[\linewidth][l]{\scriptsize\ttfamily\detokenize{source : code/donnees/logs/chargement_pratique.log}}}]{code/donnees/logs/chargement_pratique.log}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : compose}{\AuteurIA}{code/donnees/chargement_compose.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Chargement SQL*Loader : compose}{\AuteurIA}{code/donnees/chargement_compose.ctl}
+\lstinputlisting[style=donneesoracle,language={},basicstyle=\tiny\ttfamily,captionpos=b,title={\makebox[\linewidth][l]{\scriptsize\ttfamily\detokenize{source : code/donnees/logs/chargement_compose.log}}}]{code/donnees/logs/chargement_compose.log}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : specialise}{\AuteurIA}{code/donnees/chargement_specialise.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Chargement SQL*Loader : specialise}{\AuteurIA}{code/donnees/chargement_specialise.ctl}
+\lstinputlisting[style=donneesoracle,language={},basicstyle=\tiny\ttfamily,captionpos=b,title={\makebox[\linewidth][l]{\scriptsize\ttfamily\detokenize{source : code/donnees/logs/chargement_specialise.log}}}]{code/donnees/logs/chargement_specialise.log}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : encadre}{\AuteurIA}{code/donnees/chargement_encadre.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Chargement SQL*Loader : encadre}{\AuteurIA}{code/donnees/chargement_encadre.ctl}
+\lstinputlisting[style=donneesoracle,language={},basicstyle=\tiny\ttfamily,captionpos=b,title={\makebox[\linewidth][l]{\scriptsize\ttfamily\detokenize{source : code/donnees/logs/chargement_encadre.log}}}]{code/donnees/logs/chargement_encadre.log}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : participe}{\AuteurIA}{code/donnees/chargement_participe.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Chargement SQL*Loader : participe}{\AuteurIA}{code/donnees/chargement_participe.ctl}
+\lstinputlisting[style=donneesoracle,language={},basicstyle=\tiny\ttfamily,captionpos=b,title={\makebox[\linewidth][l]{\scriptsize\ttfamily\detokenize{source : code/donnees/logs/chargement_participe.log}}}]{code/donnees/logs/chargement_participe.log}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : resultat}{\AuteurIA}{code/donnees/chargement_resultat.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\tiny\ttfamily]{Chargement SQL*Loader : resultat}{\AuteurIA}{code/donnees/chargement_resultat.ctl}
+\lstinputlisting[style=donneesoracle,language={},basicstyle=\tiny\ttfamily,captionpos=b,title={\makebox[\linewidth][l]{\scriptsize\ttfamily\detokenize{source : code/donnees/logs/chargement_resultat.log}}}]{code/donnees/logs/chargement_resultat.log} 

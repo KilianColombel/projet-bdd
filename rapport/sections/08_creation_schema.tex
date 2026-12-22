@@ -1,16 +1,17 @@
-\subsection{Schéma de la base de données}
+\subsection{Création du schéma de la base de données}
+\label{sec:creation}
 
 \BlocCode{Table des lieux}{\AuteurTrois}{code/tables/creation_lieu.sql}
 
 \BlocCode{Table des disciplines}{\AuteurTrois}{code/tables/creation_discipline.sql}
 
-\clearpage
+
 
 \BlocCode{Table des catégories}{\AuteurTrois}{code/tables/creation_categorie.sql}
 
 \BlocCode{Table des épreuves}{\AuteurTrois}{code/tables/creation_epreuve.sql}
 
-\clearpage
+
 
 \BlocCode{Table des athlètes}{\AuteurUn}{code/tables/creation_athlete.sql}
 
@@ -24,72 +25,11 @@
 
 \BlocCode{Table specialise}{\AuteurUn}{code/tables/creation_specialise.sql}
 
-\clearpage
+
 
 \BlocCode{Table encadre}{\AuteurUn}{code/tables/creation_encadre.sql}
 
 \BlocCode{Table participe}{\AuteurDeux}{code/tables/creation_participe.sql}
 
 
-\clearpage
-
 \BlocCode{Table resultat}{\AuteurDeux}{code/tables/creation_resultat.sql}
-
-\subsection{Vues}
-
-\BlocCode{Calendrier des épreuves}{\AuteurTrois\par Identifiant de l'épreuve, discipline, catégorie, phase, sexe concerné, médailles en jeu selon la phase, date, horaires, nom et adresse du lieu, pour les épreuves non annulées.}{code/vues/vue_calendrier.sql}
-
-\BlocCode{Suivi de la préparation}{\AuteurTrois\par Épreuves non annulées à venir sans inscription active, avec leur identifiant, leur discipline, leur catégorie, leur date, leurs horaires et leur lieu. Les inscriptions annulées ne sont pas comptabilisées.}{code/vues/vue_suivi_preparation.sql}
-
-\BlocCode{Résultats validés}{\AuteurDeux\par Identifiant de l'équipe, discipline, catégorie, épreuve (identifiant, phase et date), classement éventuel, issue sportive et médaille calculée éventuelle. Uniquement les résultats validés.}{code/vues/vue_resultats_valides.sql}
-
-\BlocCode{Résultats à traiter}{\AuteurDeux\par Pour chaque inscription active à une épreuve terminée et non annulée, identifiants de l'épreuve et de l'équipe, discipline, catégorie et action à traiter. Le résultat est à saisir s'il est absent et à valider s'il est provisoire.}{code/vues/vue_resultats_a_traiter.sql}
-
-\BlocCode{Médailles des athlètes}{\AuteurUn\par Une ligne par athlète médaillé et par couple discipline--catégorie, avec son identifiant, son nom, son prénom, le nombre de médailles de chaque métal et le total. Une médaille collective issue d'un résultat validé est comptée pour chaque membre de l'équipe.}{code/vues/vues_medailles_athletes.sql}
-
-\BlocCode{Médailles par pays}{\AuteurUn\par Une ligne par code pays présent dans les équipes, avec le nombre de médailles d'or, d'argent et de bronze et le total. Chaque médaille d'un résultat validé compte une fois pour le pays de l'équipe. Les pays représentés sans médaille ont un total nul.}{code/vues/vues_medailles_pays.sql}
-
-\subsection{Rôles et droits Oracle}
-
-\BlocCode{Droits du public}{\AuteurTrois}{code/droits/jo_public.sql}
-
-\BlocCode{Droits de des organisateurs}{\AuteurTrois}{code/droits/jo_organisateur.sql}
-
-\BlocCode{Droits des des administrateurs}{\AuteurTrois}{code/droits/jo_administrateur.sql}
-
-\subsection{Triggers} 
-
-\BlocCode[firstline=1,lastline=45]{C1 : discipline}{\AuteurUn\par Toute inscription relie une équipe à une épreuve de sa discipline. Chaque membre pratique cette discipline et chaque entraîneur y est spécialisé.}{code/triggers/trigger_c1_discipline.sql}
-\BlocCodeSuite[firstline=47,lastline=73]{code/triggers/trigger_c1_discipline.sql}
-\BlocCodeSuite[firstline=75]{code/triggers/trigger_c1_discipline.sql}
-
-\BlocCode[firstline=1,lastline=32]{C2 : entraîneur et effectif}{\AuteurUn\par Toute équipe ayant une inscription active possède au moins un entraîneur et un effectif compris entre les limites de sa discipline.}{code/triggers/trigger_c2_effectif.sql}
-\BlocCodeSuite[firstline=34]{code/triggers/trigger_c2_effectif.sql}
-
-\BlocCode[firstline=1,lastline=39]{C3 : composition des équipes}{\AuteurTrois\par Dans une épreuve hommes ou femmes, chaque membre doit avoir le sexe correspondant. Dans une épreuve mixte collective, chaque équipe doit compter au moins un homme et une femme.}{code/triggers/trigger_c3_sexe.sql}
-\BlocCodeSuite[firstline=41]{code/triggers/trigger_c3_sexe.sql}
-
-\BlocCode[firstline=1,lastline=20]{C4 : catégories de poids}{\AuteurTrois\par Dès qu'une catégorie fixe une limite, chaque athlète inscrit doit avoir un poids renseigné, strictement supérieur au minimum et inférieur ou égal au maximum lorsque ces bornes existent.}{code/triggers/trigger_c4_poids.sql}
-\BlocCodeSuite[firstline=22]{code/triggers/trigger_c4_poids.sql}
-
-\BlocCode{C5 : équipes d'un même athlète}{\AuteurUn\par Un athlète ne peut appartenir à deux équipes ayant une inscription active à la même épreuve.}{code/triggers/trigger_c5_equipes.sql}
-
-\BlocCode[firstline=1,lastline=36]{C6 : chevauchement des épreuves}{\AuteurTrois\par Un athlète ou un entraîneur ne peut participer à deux épreuves distinctes qui se chevauchent. Une épreuve peut commencer à l'instant où l'autre se termine.}{code/triggers/trigger_c6_chevauchement.sql}
-\BlocCodeSuite[firstline=38]{code/triggers/trigger_c6_chevauchement.sql}
-
-\BlocCode{C7 : composition figée}{\AuteurUn\par Dès la première inscription d'une équipe, la liste de ses athlètes et les limites d'effectif de sa discipline sont figées, même si les inscriptions sont ensuite annulées.}{code/triggers/trigger_c7_composition.sql}
-
-\BlocCode{C8 : inscription}{\AuteurDeux\par Pendant les JO, toute inscription et les deux entités associées sont conservées. Sa date initiale ainsi que son couple équipe-épreuve sont immuables. Seul son statut peut changer. Dès le début de l'épreuve, aucune création, annulation ou réactivation n'est permise.}{code/triggers/trigger_c8_inscription.sql}
-
-\BlocCode[firstline=1,lastline=33]{C9 : annulation d'une épreuve}{\AuteurTrois\par Le créneau est définitif. Seule une épreuve qui n'a pas commencé peut être annulée. L'annulation est irréversible et annule les inscriptions actives. L'épreuve est conservée et ne peut plus recevoir d'inscription, de réactivation ou de résultat.}{code/triggers/trigger_c9_annulation.sql}
-\clearpage
-\BlocCodeSuite[firstline=35]{code/triggers/trigger_c9_annulation.sql}
-
-\BlocCode{C10 : vérification des résultats}{\AuteurDeux\par Un résultat exige une inscription active à une épreuve non annulée. Il est saisi après la fin de l'épreuve, avec le statut initial provisoire.}{code/triggers/trigger_c10_verif_resultat.sql}
-
-\BlocCode{C11 : statut des résultats}{\AuteurDeux\par Tant qu'un résultat est validé, son couple équipe-épreuve, son classement, son issue et sa médaille sont immuables, et sa suppression est interdite. Toute correction ou suppression exige un retour préalable au statut provisoire.}{code/triggers/trigger_c11_statut.sql}
-
-\BlocCode{C12 : classement}{\AuteurDeux\par Le rang renseigné est compris entre un et le nombre d'inscriptions actives à l'épreuve.}{code/triggers/trigger_c12_classement.sql}
-
-\BlocCode{C13 : attribution des médailles}{\AuteurDeux\par Pour une issue "terminé" ou "éliminé", on attribue l'or, l'argent et le bronze aux rangs 1, 2 et 3, si ils existent.}{code/triggers/trigger_c13_attribution_medaille.sql}
-

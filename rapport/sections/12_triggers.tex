@@ -1,0 +1,37 @@
+\subsection{Intégrité des données : triggers}
+
+\BlocCode{C1 : discipline}{\AuteurUn\par Toute inscription relie une équipe à une épreuve de sa discipline. Chaque membre pratique cette discipline et chaque entraîneur y est spécialisé.}{code/triggers/trigger_c1_discipline.sql}
+
+
+
+\BlocCode{C2 : entraîneur et effectif}{\AuteurUn\par Toute équipe ayant une inscription active possède au moins un entraîneur et un effectif compris entre les limites de sa discipline.}{code/triggers/trigger_c2_effectif.sql}
+
+
+\BlocCode{C3 : composition des équipes}{\AuteurTrois\par Dans une épreuve hommes ou femmes, chaque membre doit avoir le sexe correspondant. Dans une épreuve mixte collective, chaque équipe doit compter au moins un homme et une femme.}{code/triggers/trigger_c3_sexe.sql}
+
+
+\BlocCode{C4 : catégories de poids}{\AuteurTrois\par Dès qu'une catégorie fixe une limite, chaque athlète inscrit doit avoir un poids renseigné, strictement supérieur au minimum et inférieur ou égal au maximum lorsque ces bornes existent.}{code/triggers/trigger_c4_poids.sql}
+
+
+\BlocCode{C5 : équipes d'un même athlète}{\AuteurUn\par Un athlète ne peut appartenir à deux équipes ayant une inscription active à la même épreuve.}{code/triggers/trigger_c5_equipes.sql}
+
+\clearpage
+\BlocCode{C6 : chevauchement des épreuves}{\AuteurTrois\par Un athlète ou un entraîneur ne peut participer à deux épreuves distinctes qui se chevauchent. Une épreuve peut commencer à l'instant où l'autre se termine.}{code/triggers/trigger_c6_chevauchement.sql}
+
+
+\BlocCode{C7 : composition figée}{\AuteurUn\par Dès la première inscription d'une équipe, la liste de ses athlètes et les limites d'effectif de sa discipline sont figées, même si les inscriptions sont ensuite annulées.}{code/triggers/trigger_c7_composition.sql}
+
+\BlocCode{C8 : inscription}{\AuteurDeux\par Pendant les JO, toute inscription et les deux entités associées sont conservées. Sa date initiale ainsi que son couple équipe-épreuve sont immuables. Seul son statut peut changer. Dès le début de l'épreuve, aucune création, annulation ou réactivation n'est permise.}{code/triggers/trigger_c8_inscription.sql}
+
+\clearpage
+\BlocCode{C9 : annulation d'une épreuve}{\AuteurTrois\par Le créneau est définitif. Seule une épreuve qui n'a pas commencé peut être annulée. L'annulation est irréversible et annule les inscriptions actives. L'épreuve est conservée et ne peut plus recevoir d'inscription, de réactivation ou de résultat.}{code/triggers/trigger_c9_annulation.sql}
+
+
+
+\BlocCode{C10 : vérification des résultats}{\AuteurDeux\par Un résultat exige une inscription active à une épreuve non annulée. Il est saisi après la fin de l'épreuve, avec le statut initial provisoire.}{code/triggers/trigger_c10_verif_resultat.sql}
+
+\BlocCode{C11 : statut des résultats}{\AuteurDeux\par Tant qu'un résultat est validé, son couple équipe-épreuve, son classement, son issue et sa médaille sont immuables, et sa suppression est interdite. Toute correction ou suppression exige un retour préalable au statut provisoire.}{code/triggers/trigger_c11_statut.sql}
+
+\BlocCode{C12 : classement}{\AuteurDeux\par Le rang renseigné est compris entre un et le nombre d'inscriptions actives à l'épreuve.}{code/triggers/trigger_c12_classement.sql}
+
+\BlocCode{C13 : attribution des médailles}{\AuteurDeux\par Lors d'une finale, pour une issue «~terminé~» ou «~éliminé~», on attribue l'or, l'argent et le bronze aux rangs 1, 2 et 3, s'ils existent.}{code/triggers/trigger_c13_attribution_medaille.sql}

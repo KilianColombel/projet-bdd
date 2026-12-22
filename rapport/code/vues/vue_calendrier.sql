@@ -4,8 +4,7 @@ SELECT epr.id_epreuve, disc.nom AS discipline, cat.libelle AS categorie,
        epr.phase, epr.sexe_concerne,
        CASE WHEN epr.phase = 'finale' THEN 'or, argent, bronze'
             ELSE 'aucune'
-            -- CASE ?????
-       END AS medailles_en_jeu, -- TODO END AS ??? 
+       END AS medailles_en_jeu,
        TRUNC(epr.heure_debut) AS date_epreuve, epr.heure_debut, epr.heure_fin,
        lieu.nom AS lieu, lieu.ville, lieu.adresse
 

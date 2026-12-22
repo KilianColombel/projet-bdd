@@ -1,0 +1,20 @@
+\subsection{Vues et droits d'accès}
+
+\BlocCode{Calendrier des épreuves}{\AuteurTrois\par Identifiant de l'épreuve, discipline, catégorie, phase, sexe concerné, médailles en jeu selon la phase, date, horaires, nom et adresse du lieu, pour les épreuves non annulées.}{code/vues/vue_calendrier.sql}
+
+\BlocCode{Suivi de la préparation}{\AuteurTrois\par Épreuves non annulées à venir sans inscription active, avec leur identifiant, leur discipline, leur catégorie, leur date, leurs horaires et leur lieu. Les inscriptions annulées ne sont pas comptabilisées.}{code/vues/vue_suivi_preparation.sql}
+
+\BlocCode{Résultats validés}{\AuteurDeux\par Identifiant de l'équipe, discipline, catégorie, épreuve (identifiant, phase et date), classement éventuel, issue sportive et médaille calculée éventuelle. Uniquement les résultats validés.}{code/vues/vue_resultats_valides.sql}
+
+\BlocCode{Résultats à traiter}{\AuteurDeux\par Pour chaque inscription active à une épreuve terminée et non annulée, identifiants de l'épreuve et de l'équipe, discipline, catégorie et action à traiter. Le résultat est à saisir s'il est absent et à valider s'il est provisoire.}{code/vues/vue_resultats_a_traiter.sql}
+
+\BlocCode{Médailles des athlètes}{\AuteurUn\par Une ligne par athlète médaillé et par couple discipline--catégorie, avec son identifiant, son nom, son prénom, le nombre de médailles de chaque métal et le total. Une médaille collective issue d'un résultat validé est comptée pour chaque membre de l'équipe.}{code/vues/vues_medailles_athletes.sql}
+
+\BlocCode{Médailles par pays}{\AuteurUn\par Une ligne par code pays présent dans les équipes, avec le nombre de médailles d'or, d'argent et de bronze et le total. Chaque médaille d'un résultat validé compte une fois pour le pays de l'équipe. Les pays représentés sans médaille ont un total nul.}{code/vues/vues_medailles_pays.sql}
+
+\BlocCode{Droits du public}{\AuteurTrois}{code/droits/jo_public.sql}
+
+\BlocCode{Droits des organisateurs}{\AuteurTrois}{code/droits/jo_organisateur.sql}
+ 
+\BlocCode{Droits des administrateurs}{\AuteurTrois}{code/droits/jo_administrateur.sql}
+ 

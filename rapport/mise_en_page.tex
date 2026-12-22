@@ -95,7 +95,8 @@
       {#3\par}%
       \nopagebreak
     \fi
-    \lstinputlisting[style=codeoracle,#1]{#4}%
+    \lstinputlisting[style=codeoracle,#1,captionpos=b,%
+      title={\makebox[\linewidth][l]{\scriptsize\ttfamily\detokenize{source : #4}}}]{#4}%
   }%
   \ifdim\dimexpr\ht\boiteBlocCode+\dp\boiteBlocCode\relax>\textheight
     \unvbox\boiteBlocCode

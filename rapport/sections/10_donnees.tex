@@ -13,75 +13,93 @@
 
 \subsubsection{Composition et pertinence du jeu de données}
 
-Le jeu de données combine des entités et des associations permettant d'exercer les requêtes de la phase 1. Chaque table contient au moins trente lignes. Les effectifs ci-dessous sont dénombrés dans les scripts fournis ; ils correspondent à un chargement unique dans un schéma vide.
-
-\begin{center}
-\begin{tabular}{lr}
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{4cm}|>{\centering\arraybackslash}p{4cm}|}
 \hline
-\textbf{Table} & \textbf{Nombre de lignes} \\
+\rowcolor{gray!25}
+    Table & Nombre de lignes \\
 \hline
 \texttt{LIEU} & 31 \\
-\texttt{DISCIPLINE} & 32 \\
-\texttt{CATEGORIE} & 49 \\
-\texttt{EPREUVE} & 47 \\
-\texttt{ATHLETE} & 163 \\
-\texttt{ENTRAINEUR} & 73 \\
-\texttt{EQUIPE} & 144 \\
-\texttt{PRATIQUE} & 208 \\
-\texttt{COMPOSE} & 203 \\
-\texttt{SPECIALISE} & 119 \\
-\texttt{ENCADRE} & 147 \\
-\texttt{PARTICIPE} & 151 \\
-\texttt{RESULTAT} & 140 \\
-\hline
-\end{tabular}
-\end{center}
+    \hline
+    \texttt{DISCIPLINE} & 32 \\
+    \hline
+    \texttt{CATEGORIE} & 49 \\
+    \hline
+    \texttt{EPREUVE} & 47 \\
+    \hline
+    \texttt{ATHLETE} & 163 \\
+    \hline
+    \texttt{ENTRAINEUR} & 73 \\
+    \hline
+    \texttt{EQUIPE} & 144 \\
+    \hline
+    \texttt{PRATIQUE} & 208 \\
+    \hline
+    \texttt{COMPOSE} & 203 \\
+    \hline
+    \texttt{SPECIALISE} & 119 \\
+    \hline
+    \texttt{ENCADRE} & 147 \\
+    \hline
+    \texttt{PARTICIPE} & 151 \\
+    \hline
+    \texttt{RESULTAT} & 140 \\
+    \hline
+  \end{tabular}
+  \caption{Résumé des insertions}
+\end{table}
 
-Le jeu comprend des disciplines individuelles et collectives, des catégories avec ou sans bornes de poids, des épreuves masculines, féminines et mixtes, ainsi que plusieurs phases de compétition. Les inscriptions actives et annulées, les résultats provisoires et validés, et les différentes issues sportives permettent de distinguer participation, validation et publication. Les lieux sans épreuve servent aux jointures externes. Les athlètes, entraîneurs et équipes partagés entre associations permettent d'exercer les jointures et les décomptes sans confondre personnes et équipes.
+% \textcolor{red}{pertinence des choix}
 
-Les épreuves historiques sont datées de 2024. Cinq épreuves de démonstration utilisent une date relative à \texttt{SYSDATE} pour conserver des cas futurs lors du chargement. Les vues dépendant de l'heure courante peuvent donc évoluer après celui-ci.
+% \textcolor{red}{Le sujet propose : "Si vous le souhaitez vous pouvez utiliser des séquences (create sequence, currval, nextval)"}
 
-\subsubsection{Ordre et conditions du chargement}
+% \subsubsection{Ordre et conditions du chargement}
 
-Le chargement initial reconstitue un état historique : il précède l'installation des triggers temporels. En particulier, C8 refuserait aujourd'hui la création d'inscriptions aux épreuves de 2024 et C10 imposerait des résultats initialement provisoires. Les contraintes déclaratives des tables restent actives pendant le chargement. Cette initialisation doit être effectuée dans un schéma vide et réservé au projet, avant son ouverture aux utilisateurs.
+% Le chargement initial reconstitue un état historique : il précède l'installation des triggers temporels. En particulier, C8 refuserait aujourd'hui la création d'inscriptions aux épreuves de 2024 et C10 imposerait des résultats initialement provisoires. Les contraintes déclaratives des tables restent actives pendant le chargement. Cette initialisation doit être effectuée dans un schéma vide et réservé au projet, avant son ouverture aux utilisateurs.
 
-\begin{enumerate}
-\item Créer les treize tables dans l'ordre de la section~\ref{sec:creation}.
-\item Depuis le répertoire \texttt{code/donnees}, exécuter \texttt{@insertion\_donnees.sql} avec SQL*Plus. Ce script insère les lieux, disciplines, catégories, épreuves, entraîneurs et équipes, puis valide la transaction.
-\item Exécuter le script shell de chargement dans le même répertoire. Il appelle SQL*Loader successivement pour les athlètes, les disciplines pratiquées, les compositions, les spécialisations, les encadrements, les inscriptions et les résultats.
-\item Examiner chaque fichier \texttt{.log} et les éventuels rejets : aucun chargement partiel ne doit être retenu comme un jeu complet. Comparer les effectifs obtenus au tableau ci-dessus.
-\item Installer les procédures et les triggers, puis les vues et les rôles. Vérifier la compilation des objets et la cohérence du jeu avant toute manipulation par les utilisateurs.
-\end{enumerate}
+% \begin{enumerate}
+% \item Créer les treize tables dans l'ordre de la section~\ref{sec:creation}.
+% \item Depuis le répertoire \texttt{code/donnees}, exécuter \texttt{@insertion\_donnees.sql} avec SQL*Plus. Ce script insère les lieux, disciplines, catégories, épreuves, entraîneurs et équipes, puis valide la transaction.
+% \item Exécuter le script shell de chargement dans le même répertoire. Il appelle SQL*Loader successivement pour les athlètes, les disciplines pratiquées, les compositions, les spécialisations, les encadrements, les inscriptions et les résultats. 
+% \item Examiner chaque fichier \texttt{.log} et les éventuels rejets : aucun chargement partiel ne doit être retenu comme un jeu complet. Comparer les effectifs obtenus au tableau ci-dessus.
+% \item Installer les procédures et les triggers, puis les vues et les rôles. Vérifier la compilation des objets et la cohérence du jeu avant toute manipulation par les utilisateurs.
+% \end{enumerate}
 
-Les fichiers de contrôle utilisent \texttt{APPEND} : une seconde exécution sur les mêmes données provoquerait des doublons de clés. Le script shell fourni enchaîne les appels sans interrompre automatiquement la boucle en cas d'échec ; les journaux de chaque table doivent donc être contrôlés.
+% Les fichiers de contrôle utilisent \texttt{APPEND} : une seconde exécution sur les mêmes données provoquerait des doublons de clés. Le script shell fourni enchaîne les appels sans interrompre automatiquement la boucle en cas d'échec ; les journaux de chaque table doivent donc être contrôlés.
 
 \BlocCode[style=donneesoracle]{Script d'insertion par SQL}{\AuteurUn}{code/donnees/insertion_donnees.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : lieu}{}{code/donnees/insertion_lieu.sql}
-
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : discipline}{}{code/donnees/insertion_discipline.sql}
-
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : categorie}{}{code/donnees/insertion_categorie.sql}
-
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : epreuve}{}{code/donnees/insertion_epreuve.sql}
-
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : entraineur}{}{code/donnees/insertion_entraineur.sql}
-
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : equipe}{}{code/donnees/insertion_equipe.sql}
-
 \BlocCode[style=donneesoracle,language=bash]{Script de chargement massif avec SQL*Loader}{\AuteurUn}{code/donnees/chargement.sh}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : athlete}{}{code/donnees/chargement_athlete.ctl}
+% SQL classique
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : pratique}{}{code/donnees/chargement_pratique.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : lieu}{\AuteurIA}{code/donnees/insertion_lieu.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : compose}{}{code/donnees/chargement_compose.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : discipline}{\AuteurIA}{code/donnees/insertion_discipline.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : specialise}{}{code/donnees/chargement_specialise.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : categorie}{\AuteurIA}{code/donnees/insertion_categorie.sql}
 
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : epreuve}{\AuteurIA}{code/donnees/insertion_epreuve.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : encadre}{}{code/donnees/chargement_encadre.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : entraineur}{\AuteurIA}{code/donnees/insertion_entraineur.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : participe}{}{code/donnees/chargement_participe.ctl}
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Données SQL : equipe}{\AuteurIA}{code/donnees/insertion_equipe.sql}
 
-\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : resultat}{}{code/donnees/chargement_resultat.ctl}
+% SQL*Loader
+
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : athlete}{\AuteurIA}{code/donnees/chargement_athlete.ctl}
+
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : pratique}{\AuteurIA}{code/donnees/chargement_pratique.ctl}
+
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : compose}{\AuteurIA}{code/donnees/chargement_compose.ctl}
+
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : specialise}{\AuteurIA}{code/donnees/chargement_specialise.ctl}
+
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : encadre}{\AuteurIA}{code/donnees/chargement_encadre.ctl}
+
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : participe}{\AuteurIA}{code/donnees/chargement_participe.ctl}
+
+\BlocCode[style=donneesoracle,basicstyle=\scriptsize\ttfamily]{Chargement SQL*Loader : resultat}{\AuteurIA}{code/donnees/chargement_resultat.ctl}
